@@ -1,0 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: #062C20;
+    color: #FBF9F4;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom noise overlay to give editorial/paper texture feeling */
+.paper-texture {
+  position: relative;
+}
+.paper-texture::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.035;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #042016;
+}
+::-webkit-scrollbar-thumb {
+  background: #0d523c;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FFDE4D;
+}
+
+/* --- POLISH ANIMATIONS --- */
+
+/* 1. Slow Grid Animation */
+@keyframes gridMove {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 60px 60px;
+  }
+}
+.animate-grid-move {
+  animation: gridMove 20s linear infinite;
+}
+
+/* 2. Palm sway animation */
+@keyframes palmSway {
+  0% {
+    transform: rotate(0deg) scaleX(1);
+  }
+  50% {
+    transform: rotate(3deg) scaleX(1.02);
+  }
+  100% {
+    transform: rotate(0deg) scaleX(1);
+  }
+}
+.animate-palm-sway-left {
+  animation: palmSway 8s ease-in-out infinite alternate;
+  transform-origin: bottom left;
+}
+.animate-palm-sway-right {
+  animation: palmSway 10s ease-in-out infinite alternate;
+  transform-origin: bottom right;
+}
+
+/* 3. Card Reveal Animation */
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+.animate-card-reveal {
+  animation: cardReveal 500ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 4. Photo Scan line animation */
+@keyframes scanLine {
+  0% {
+    top: 0%;
+    opacity: 1;
+  }
+  80% {
+    top: 100%;
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+.animate-photo-scan {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(to right, transparent, #FFDE4D, #FF3366, #FFDE4D, transparent);
+  box-shadow: 0 0 10px #FF3366;
+  animation: scanLine 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* 5. Particle sparks floating animation */
+@keyframes particleFloat {
+  0% {
+    transform: translate(0, 0) scale(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+    transform: translate(var(--tx-start), var(--ty-start)) scale(1.2);
+  }
+  80% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(var(--tx-end), var(--ty-end)) scale(0);
+    opacity: 0;
+  }
+}
+.animate-sparkle {
+  position: absolute;
+  pointer-events: none;
+  color: #FFDE4D;
+  text-shadow: 0 0 4px #FF3366;
+  font-family: 'Space Grotesk', sans-serif;
+  animation: particleFloat var(--duration) cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  z-index: 40;
+}
+
+/* Respect user's preferences for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-grid-move,
+  .animate-palm-sway-left,
+  .animate-palm-sway-right,
+  .animate-card-reveal,
+  .animate-photo-scan,
+  .animate-sparkle {
+    animation: none !important;
+  }
+  
+  .animate-card-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  
+  .animate-photo-scan {
+    display: none !important;
+  }
+}
